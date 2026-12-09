@@ -1,6 +1,12 @@
 # Yogeek Shiksha Foundation — website
 
-Home page built from the Figma "Landing v2 (trust order)" design. Next.js 16 (App Router) + Motion, plain CSS.
+Site built from the Figma "Landing v2 (trust order)" design. Next.js 16 (App Router) + Motion, plain CSS.
+
+## Pages
+
+`/` home · `/about` · `/programmes` (4-slide slider) · `/stories` (filterable posters) · `/volunteer` (roles + application) · `/donate` (amount picker) · `/contact`.
+
+Forms have no backend yet: Volunteer and Contact open the visitor's email app addressed to support@yogeek.live; the Donate button shows a note pointing to bank transfer until Stripe is connected.
 
 ## Run locally
 
@@ -31,4 +37,4 @@ npm run dev
 - Photos in `public/images/` are the low-resolution Figma placeholders (the hero photo is 797px wide).
 - `[registration number]`, `[firm]` and `[Centre 1–3]` in the trust strip and About section.
 - Annual report PDF, Privacy, Terms and social links (`href="#"`).
-- Nav and footer links point to sections on this page until the other pages exist.
+- Story detail pages, the Reports page and the volunteer video.

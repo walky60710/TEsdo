@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Programmes", href: "#how" },
-  { label: "Volunteer", href: "#contact" },
-  { label: "Stories", href: "#voices" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Programmes", href: "/programmes" },
+  { label: "Volunteer", href: "/volunteer" },
+  { label: "Stories", href: "/stories" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Nav() {
@@ -15,7 +15,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="nav-row">
-        <a href="#top" className="nav-logo" aria-label="Yogeek Shiksha, home">
+        <a href="/" className="nav-logo" aria-label="Yogeek Shiksha, home">
           <span className="nav-mark" aria-hidden />
           YOGEEK SHIKSHA
         </a>
@@ -26,7 +26,7 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <a href="#fund" className="nav-donate">
+        <a href="/donate" className="nav-donate">
           DONATE
         </a>
         <button

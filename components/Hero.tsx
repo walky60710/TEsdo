@@ -102,10 +102,10 @@ export default function Hero() {
             We run free centres across India where children learn, eat and see a doctor in one place.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-signal" href="#fund">
+            <a className="btn btn-signal" href="/donate">
               Donate
             </a>
-            <a className="btn btn-ghost-light" href="#contact">
+            <a className="btn btn-ghost-light" href="/volunteer">
               Volunteer with us
             </a>
           </div>

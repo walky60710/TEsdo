@@ -51,7 +51,7 @@ export default function Voices() {
           seat that stays theirs and someone who comes back every day. That is our promise, in their words.
         </p>
 
-        <a className="btn btn-outline btn-icon" href="#voices">
+        <a className="btn btn-outline btn-icon" href="/stories">
           Hear their stories
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden>
             <rect width="20" height="20" fill="currentColor" />

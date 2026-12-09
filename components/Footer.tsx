@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionValue } from "motion/react";
 
 const nav = [
-  { label: "About", href: "#about" },
-  { label: "Programmes", href: "#how" },
-  { label: "Stories", href: "#voices" },
-  { label: "Reports", href: "#fund" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/about" },
+  { label: "Programmes", href: "/programmes" },
+  { label: "Stories", href: "/stories" },
+  { label: "Reports", href: "/about#accountability" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const socials = [
@@ -94,7 +94,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <motion.footer ref={ref} className="footer" id="contact" style={{ "--k": reduce ? zero : k } as never}>
+    <motion.footer ref={ref} className="footer" style={{ "--k": reduce ? zero : k } as never}>
       <div className="footer-sheet" aria-hidden />
 
       <div className="footer-panel">
@@ -104,9 +104,9 @@ export default function Footer() {
           checks in. It starts at ₹1,000 a month. Could you be the reason a child stays in school?
         </p>
         <div className="footer-actions">
-          <a href="#fund">+ DONATE</a>
-          <a href="mailto:support@yogeek.live?subject=Volunteering">+ VOLUNTEER</a>
-          <a href="mailto:support@yogeek.live">+ WRITE TO US</a>
+          <a href="/donate">+ DONATE</a>
+          <a href="/volunteer">+ VOLUNTEER</a>
+          <a href="/contact">+ WRITE TO US</a>
         </div>
       </div>
 

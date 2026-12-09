@@ -71,7 +71,7 @@ export default function Fund() {
         </div>
 
         <div className="fund-actions">
-          <a className="btn btn-signal" href="#contact">
+          <a className="btn btn-signal" href="/donate">
             Donate
           </a>
           <a className="btn btn-outline" href="#">

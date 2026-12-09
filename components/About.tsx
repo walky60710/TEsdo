@@ -19,7 +19,7 @@ export default function About() {
             <span>Where we work</span>
             <strong>Three centres: [Centre 1], [Centre 2] and [Centre 3].</strong>
           </div>
-          <a className="btn btn-ink" href="#voices">
+          <a className="btn btn-ink" href="/about">
             See our centres →
           </a>
         </Reveal>
@@ -29,7 +29,7 @@ export default function About() {
           <img className="m1" src="/images/photo-1.jpg" alt="Children standing together outside a centre" />
           <img className="m2" src="/images/photo-2.jpg" alt="Two young children laughing on a gravel path" />
           <img className="m3" src="/images/photo-3.jpg" alt="Two children building with wood in front of a monument" />
-          <a className="m4" href="#voices">
+          <a className="m4" href="/about">
             + More
             <br />
             in the gallery
