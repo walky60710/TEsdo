@@ -48,35 +48,42 @@ export default function StoryGrid() {
         <div className="wrap">
           <motion.div layout className="poster-grid">
             <AnimatePresence initial={false} mode="popLayout">
-              {shown.map((s) => (
+              {shown.map((s) => {
+                const large = Boolean(s.dek) && filter === "All";
+                return (
                 <motion.a
                   layout
                   key={s.title}
                   href="#"
-                  className={`story ${s.dek && filter === "All" ? "story-large" : ""}`}
+                  className={`story ${large ? "story-large" : ""}`}
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.img} alt="" />
+                  <div className="story-photo">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.img} alt="" />
+                  </div>
                   <div className={`story-panel tone-card-${s.tone}`}>
                     <h2>{s.title}</h2>
-                    {s.dek && filter === "All" && <p className="story-dek">{s.dek}</p>}
+                    {large && <p className="story-dek">{s.dek}</p>}
                     <p className="story-tag">• {s.tag}</p>
+                    <div className="story-rule" aria-hidden />
                     <div className="story-meta">
                       <span>Story · 4 min read</span>
                       <span>[Month year]</span>
                     </div>
+                    {large && <p className="story-centre">[Centre name]</p>}
                   </div>
                 </motion.a>
-              ))}
+                );
+              })}
             </AnimatePresence>
           </motion.div>
-          <div className="center-row">
-            <button className="btn btn-outline" disabled>
-              No more stories yet
+          <div className="stories-more">
+            <button className="btn btn-more" disabled title="More stories will appear here as they're published">
+              Show more stories
             </button>
           </div>
         </div>

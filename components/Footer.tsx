@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import TypedText from "./TypedText";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionValue } from "motion/react";
 
 const nav = [
@@ -99,10 +100,10 @@ export default function Footer() {
 
       <div className="footer-panel">
         <p className="footer-eyebrow">[ ONE CHILD AT A TIME ]</p>
-        <p className="footer-request">
-          We don&rsquo;t need you to save the world. One child, one year: a seat in class, a hot meal and a doctor who
-          checks in. It starts at ₹1,000 a month. Could you be the reason a child stays in school?
-        </p>
+        <TypedText
+          className="footer-request"
+          text="We don’t need you to save the world. One child, one year: a seat in class, a hot meal and a doctor who checks in. It starts at ₹1,000 a month. Could you be the reason a child stays in school?"
+        />
         <div className="footer-actions">
           <a href="/donate">+ DONATE</a>
           <a href="/volunteer">+ VOLUNTEER</a>

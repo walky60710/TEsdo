@@ -61,10 +61,11 @@ export default function Hero() {
   const barOpacity = useTransform(p, [0, 0.45, 0.8], [1, 0.4, 0]);
   const barY = useTransform(p, [0.45, 0.8], [0, 60]);
 
-  const shade = useTransform(p, [0.62, 0.95], [0, 1]);
-  const contentOpacity = useTransform(p, [0.72, 1], [0, 1]);
-  const contentY = useTransform(p, [0.72, 1], [24, 0]);
-  const contentEvents = useTransform(p, (v) => (v > 0.85 ? "auto" : "none"));
+  // End state (Figma "Hero / 3 End"): an orange panel drops down from the nav over the photo.
+  const panelBottom = useTransform(p, [0.6, 1], [100, 0], { ease: inOut });
+  const panelClip = useMotionTemplate`inset(0 0 ${panelBottom}% 0)`;
+  const textOpacity = useTransform(p, [0.8, 1], [0, 1]);
+  const textY = useTransform(p, [0.8, 1], [16, 0]);
 
   const [step, setStep] = useState(0);
   useMotionValueEvent(scrollYProgress, "change", (v) => {
@@ -86,29 +87,16 @@ export default function Hero() {
         <motion.div className="hero-image" style={{ clipPath }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/hero.jpg" alt="Five children at one of our centres, smiling at the camera" />
-          <motion.div className="hero-shade" style={{ opacity: shade }} aria-hidden />
         </motion.div>
 
-        <motion.div
-          className="hero-content"
-          style={{ opacity: contentOpacity, y: contentY, pointerEvents: contentEvents }}
-        >
-          <h1 className="hero-headline">
-            SCHOOL, A MEAL
-            <br />
-            AND A CHECK-UP.
-          </h1>
-          <p className="hero-line">
-            We run free centres across India where children learn, eat and see a doctor in one place.
-          </p>
-          <div className="hero-actions">
-            <a className="btn btn-signal" href="/donate">
-              Donate
-            </a>
-            <a className="btn btn-ghost-light" href="/volunteer">
-              Volunteer with us
-            </a>
-          </div>
+        <motion.div className="hero-panel" style={{ clipPath: panelClip }}>
+          <motion.div className="hero-panel-text" style={{ opacity: textOpacity, y: textY }}>
+            <h1 className="hero-panel-title">NO CHILD LEFT BEHIND</h1>
+            <p className="hero-panel-body">
+              We find the children who are missing out and enrol each one at a centre near home. Every day, they get a
+              teacher, a meal and a health check. We also train local teams, so the support continues after we leave.
+            </p>
+          </motion.div>
         </motion.div>
 
         <motion.div className="hero-bar" style={{ opacity: barOpacity, y: barY }} aria-hidden>

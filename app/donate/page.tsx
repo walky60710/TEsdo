@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import DonateForm from "@/components/DonateForm";
+import AddsUp from "@/components/AddsUp";
 import { PageHeader, Rows, SectionHead } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Donate · Yogeek Shiksha Foundation" };
 
-const adds = [
-  { n: "01.", v: "₹850", t: "Meals, classes and health checks", img: "/images/photo-2.jpg", tall: true },
-  { n: "02.", v: "₹100", t: "Reaching new families and schools", img: "/images/photo-1.jpg" },
-  { n: "03.", v: "₹50", t: "Admin and the reports you can read", img: "/images/photo-3.jpg", tall: true },
-  { n: "04.", v: "1 centre", t: "School, food and care under one roof", img: "/images/hero.jpg" },
-  { n: "05.", v: "4 steps", t: "Find, enrol, teach, hand over", img: "/images/photo-4.jpg", tall: true },
-];
 
 export default function DonatePage() {
   return (
@@ -47,34 +41,7 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="section band adds" aria-labelledby="adds-title">
-        <div className="wrap">
-          <div className="adds-track" aria-hidden>
-            <span>01.</span>
-            <i />
-            <span>05.</span>
-          </div>
-          <div className="adds-items">
-            {adds.map((a, i) => (
-              <Reveal key={a.n} className={`add ${a.tall ? "add-tall" : ""}`} delay={i * 0.06}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={a.img} alt="" />
-                <div className="add-label">
-                  <span className="add-n">{a.n}</span>
-                  <p>
-                    <strong>{a.v}</strong>
-                    <span>{a.t}</span>
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="adds-foot">
-            <p>From every ₹1,000 you give</p>
-            <h2 id="adds-title">Adds up</h2>
-          </div>
-        </div>
-      </section>
+      <AddsUp />
 
       <section className="section" id="other-ways">
         <div className="wrap">
